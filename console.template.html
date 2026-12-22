@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>管理界面组件 · 交互参考</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f7;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#20242a}
+main{max-width:1470px;margin:auto;padding:28px 3.7vw 50px}header,nav,.cap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid #1a2a4014}
+nav{padding:4px;border-radius:14px;background:#e7e9ee;gap:3px}button{font:inherit;border:none;background:none;cursor:pointer;padding:7px 13px;color:#636b76;border-radius:11px}button[aria-pressed=true]{background:white;color:#212630;box-shadow:0 1px 4px #1a284216}h1{margin:0;font-size:23px;letter-spacing:-.5px}p{margin:4px 0 0;font-size:12px;color:#626d79}article{display:grid;gap:17px;min-width:0}article[hidden]{display:none}h2{margin:0;font-size:16px}span{color:#818b99;font-size:12px}.cap{margin-top:5px}.hero,.grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:15px;align-items:stretch}.grid{grid-template-columns:1fr 1fr;align-items:start}.hero>*{display:grid;align-items:stretch}.hero>*:first-child{grid-template-columns:1fr}.hero .stack{height:100%}.label{font-size:13px;font-weight:600;color:#606c7b}
+@media(max-width:950px){.hero,.grid{grid-template-columns:1fr 1fr}.hero>*:first-child{grid-column:1/-1}}
+@media(max-width:720px){.grid,.hero{grid-template-columns:1fr}main{padding:18px 12px}nav{margin-top:10px}button{padding:6px 9px;font-size:13px}}
+</style>
+<main><header><div><h1>管理界面组件</h1><p>17 个独立示例 · 所有操作仅在当前页面演示</p></div><nav></nav></header>
+<article><div class="cap"><h2>本周推荐</h2><span>精选与排行</span></div><div class="hero"><fy-feature></fy-feature><fy-ranking></fy-ranking><fy-ranking variant="1"></fy-ranking></div><h2>扩展目录</h2><fy-catalog></fy-catalog></article>
+<article hidden><fy-privacy></fy-privacy><fy-walkthrough></fy-walkthrough><h2>匹配明细</h2><fy-audit></fy-audit></article>
+<article hidden><div class="grid"><fy-trend></fy-trend><fy-trend variant="1"></fy-trend></div><fy-context></fy-context></article>
+<article hidden><fy-gateway></fy-gateway><fy-models></fy-models><div class="grid"><fy-calls></fy-calls><div><fy-trace></fy-trace><h2 style="margin:20px 0 10px">条数菜单</h2><fy-pages></fy-pages></div></div></article>
+<article hidden><h2>服务商目录</h2><fy-providers></fy-providers><fy-endpoint></fy-endpoint></article>
+<article hidden><fy-windowbar></fy-windowbar><fy-agentsheet></fy-agentsheet></article>
+</main><script>_CONSOLE_</script><script>
+let nav=document.querySelector('nav');nav.innerHTML=['扩展发现','隐私分析','额度与上下文','网关与路由','服务接入','桌面管理'].map((n,i)=>'<button aria-pressed="'+(!i)+'">'+n+'</button>').join('');
+[...nav.children].forEach((b,i)=>b.onclick=()=>{[...nav.children].forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('article').forEach((x,j)=>x.hidden=i!==j)})
+</script></html>

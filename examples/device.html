@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta name="viewport" content="width=device-width,initial-scale=1"><title>添加设备</title><style>body{margin:0;background:#e3e6ec;padding:36px 8px}body>.fy{margin:auto;background:transparent}</style><meta charset="utf-8"><link rel="stylesheet" href="../ferry.css"><script src="../device.js" defer></script><!-- 引入 ferry.css，设备表单同时引入 device.js -->
+<div class="fy" data-fy="mobile" style="position:relative;max-width:390px">
+<form class="fy-device" autocomplete="off">
+<div class="fy-toolbar">
+<button type="reset" class="fy-pill">取消</button>
+<h2 class="fy-title">添加设备</h2>
+<button type="submit" class="fy-pill fy-strong">添加</button>
+</div>
+<div class="fy-card">
+<label class="fy-row fy-field">名称<input name="deviceName" required="" maxlength="48" placeholder="设备名称" value="Studio"></label>
+<button type="button" class="fy-row fy-choice" aria-expanded="false" aria-controls="os-options">系统<span><b data-system="" style="font-weight:400">Windows</b><svg viewBox="0 0 12 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 6 4-4 4 4M2 12l4 4 4-4"></path></svg></span></button>
+<div class="fy-row">协议<span style="margin-left:auto" data-protocol="">远程桌面</span></div>
+<label class="fy-row fy-field">地址<input name="host" required="" autocomplete="off" placeholder="192.168.1.20 或主机名" value="demo.local"></label>
+<label class="fy-row fy-field">端口<input name="port" inputmode="numeric" value="3389"></label>
+</div>
+<div class="fy-menu" id="os-options" role="group" aria-label="选择系统" hidden=""><button type="button" data-os="Mac" aria-pressed="false">Mac</button><button type="button" data-os="Windows" aria-pressed="true">Windows</button><button type="button" data-os="Linux" aria-pressed="false">Linux</button></div>
+<div class="fy-note" role="status">名称和地址为必填项</div>
+</form>
+</div><script>document.addEventListener('ferry-add',e=>e.target.querySelector('.fy-note').textContent='已提交示例 · '+e.detail.deviceName)</script></html>

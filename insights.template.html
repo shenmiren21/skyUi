@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>额度、用量与路由组件</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f2f7;color:#202228;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1530px;margin:auto;padding:32px 3.5vw 48px}header,button,nav,h2,.lead{display:flex;align-items:center;gap:10px}header{justify-content:space-between;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid #dfe1e7;margin-bottom:22px}h1{font-size:24px;letter-spacing:-.5px;margin:0}h2{font-size:16px;margin:0 0 3px}h2 span{font:500 12px/1.5 monospace;color:#747b87}nav{gap:3px;flex-wrap:wrap;border-radius:15px;padding:4px;background:#e5e6ec}button{font:inherit;cursor:pointer;border:none;border-radius:11px;background:none;padding:7px 14px;color:#535967}button[aria-pressed=true]{background:white;color:#181b21;box-shadow:0 1px 4px #1111}.lead{color:#676e79;font-size:12px;margin-top:6px}.lead:before{content:"";width:7px;height:7px;background:#098969;border-radius:50%}
+.grid{display:grid;grid-template-columns:1fr 1.13fr 1fr;gap:24px;align-items:start}.stack{min-width:0;display:grid;gap:14px}.grid.single{grid-template-columns:minmax(0,740px);justify-content:center}.single.wide{grid-template-columns:minmax(0,1300px)}[hidden]{display:none!important}.settings{border-top:1px solid #dfe1e7;padding-top:22px;margin-top:28px}.single .settings{margin:0;padding:0;border:none}
+@media(max-width:1130px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){main{padding:20px 12px}nav{width:100%;justify-content:space-between}button{padding:7px 8px;font-size:13px}.grid{grid-template-columns:minmax(0,1fr)}h1{font-size:21px}.settings{margin-top:0}}
+</style>
+<main><header><div><h1>数据与设置组件</h1><div class="lead">本地示例数据 · 交互仅在当前页生效</div></div><nav></nav></header>
+<div class="grid">
+<div class="stack"><h2><span>01</span>额度与账号</h2><fy-quota></fy-quota><fy-accounts></fy-accounts><fy-rules></fy-rules></div>
+<div class="stack"><h2><span>02</span>用量分析</h2><fy-usage></fy-usage><fy-heatmap></fy-heatmap></div>
+<div class="stack"><h2><span>03</span>路由记录</h2><fy-routes></fy-routes></div>
+<div class="stack settings" style="grid-column:1/-1"><h2><span>04</span>偏好设置</h2><fy-preferences></fy-preferences></div>
+</div></main><script>_INSIGHTS_</script><script>
+const bar=document.querySelector('nav'),grid=document.querySelector('.grid');
+function show(i){bar.innerHTML=['全部','额度','用量','路由','设置'].map((t,j)=>'<button aria-pressed="'+(j===i)+'" data-tab="'+j+'">'+t+'</button>').join('');grid.className='grid'+(i?' single':'')+(i===4?' wide':'');[...grid.children].forEach((el,j)=>el.hidden=!!i&&j!==i-1)}
+bar.onclick=e=>{if(e.target.matches('button'))show(+e.target.dataset.tab)};show(0)
+</script></html>

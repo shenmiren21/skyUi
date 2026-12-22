@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferry UI · 阅读偏好</title>
+<link rel="stylesheet" href="../ferry.css">
+<style>
+body{margin:0}main{max-width:660px;margin:auto;padding:var(--fy-pad)}
+#sample{padding:24px;font:20px/1.9 Georgia,"Songti SC",serif}
+#sample p{margin:0}#sample span{display:block;font:12px sans-serif;color:var(--fy-muted);margin-bottom:10px}
+</style>
+<body class="fy" data-fy="mobile">
+<main>
+<div class="fy-bar"><h1 class="fy-title">阅读偏好</h1><button class="fy-btn" id="reset">重置</button></div>
+<section class="fy-card" id="sample"><span>阅读预览</span><p>傍晚，海面渐渐平静。远处的渡轮慢慢靠岸，码头上的灯一盏接一盏地亮了起来。</p></section>
+<h2 class="fy-label">排版</h2>
+<section class="fy-card">
+<label class="fy-row">文字大小<input class="fy-range" style="flex:1;min-width:0" type="range" min="16" max="30" value="20" id="size"><output id="px"></output></label>
+<label class="fy-row">字体<select class="fy-select" id="family"><option>宋体</option><option>无衬线</option></select></label>
+<label class="fy-row">宽松行距<input type="checkbox" class="fy-switch" role="switch" checked id="space"></label>
+</section>
+<p class="fy-note">更改排版后，上方正文会实时更新。</p>
+<dialog class="fy-dialog" id="confirmReset" aria-labelledby="prompt">
+<h2 class="fy-title" id="prompt">重置阅读偏好？</h2>
+<form method="dialog" class="fy-actions"><button class="fy-btn" value="cancel">取消</button><button class="fy-btn fy-danger" value="ok">重置</button></form>
+</dialog></main>
+<script>
+const get=id=>document.getElementById(id);
+const sample=get('sample'),size=get('size'),family=get('family'),space=get('space'),box=get('confirmReset');
+function update(){
+ sample.style.fontSize=size.value+'px';
+ sample.style.lineHeight=space.checked?'1.9':'1.5';
+ sample.style.fontFamily=family.selectedIndex?'sans-serif':'Georgia,"Songti SC",serif';
+ get('px').textContent=size.value+' px';
+ size.style.setProperty('--fill',(size.value-16)/14*100+'%');
+}
+document.oninput=update;
+get('reset').onclick=()=>{box.returnValue='';box.showModal()};
+box.onclose=()=>{if(box.returnValue==='ok'){size.value=20;family.selectedIndex=0;space.checked=true;update()}};
+function layout(){document.body.dataset.fy=innerWidth<680?'mobile':'web'}
+window.onresize=layout;layout();update()
+</script></body></html>
