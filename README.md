@@ -1,10 +1,10 @@
-# Ferry UI 2.6 · 三端共用设计参考
+# Ferry UI 2.6.2 · 三端共用设计参考
 
 从 Ferry-AddDevice-v2.html 提取。手机端采用添加设备面板的尺寸，网页和桌面是扩展方案。应用端指 Windows、macOS 等桌面窗口。交付范围是视觉规范、可用的 Web 样式、交互示例和原生端常量。
 
 ## 从这里开始
 
-1. 双击 index.html。首页为组件工作台，侧栏可选择 47 组组件，顶部可切换三端预览。切换平台，在组件工作台查看或复制 HTML，在变量页复制色值，在图标页复制 SVG。若浏览器限制剪贴板，会显示可手动复制的文本。
+1. 双击 index.html。首页为组件工作台，侧栏可选择 48 组组件，顶部可切换三端预览。切换平台，在组件工作台查看或复制 HTML，在变量页复制色值，在图标页复制 SVG。若浏览器限制剪贴板，会显示可手动复制的文本。
 2. 打开 examples/preferences.html。这个阅读偏好页只依赖 ferry.css，展示如何在新业务里复用控件。可直接复制这两个文件，保留相对路径。
 3. 给 Coding Agent 使用时，把整个目录放入项目，让它先读 AGENTS.md 和 DESIGN.md。原生项目从 native/ 取值。
 4. 需要改变主题时，先在项目容器覆盖变量。需要修改全局基准时，修改 tokens.json，然后执行 python build.py。脚本使用 Python 3.9+ 标准库，重建 ferry.css、原生常量和参考页。调整组件实现请编辑 components.css。重新打开页面查看结果。
@@ -70,3 +70,23 @@ view 支持 list、all、detail、off、picker 和 usage。设置 favorites 属�
 ## 2.6 检索、分配与版本管理
 
 独立预览见 examples/workflow.html。可将 workflow.js 单独复制到项目，输入参数与事件见 WORKFLOW.md。
+
+## 上下文详情
+
+引入 context-detail.js，默认展示示例卡片。添加 popup 属性可点击展开，按 Esc 或点击外部关闭。传入 data 替换整个示例，空会话传入仅含 capacity 的对象。组件不读取真实会话或调用服务。
+
+~~~html
+<fy-context-detail id="usage" popup></fy-context-detail>
+<script src="./context-detail.js"></script>
+<script>
+document.querySelector('#usage').data = {
+  capacity: 100000, compressions: 1, speed: 32.6,
+  parts: [['消息', 32000], ['工具', 7000]],
+  threads: [['主线程', 55000, 0.22], ['子智能体', 5000, 0.04]],
+  cached: 50000, uncached: 8000, output: 2000,
+  costs: [0.10, 0.08, 0.08]
+}
+</script>
+~~~
+
+Token 数使用原值。parts 为当前窗口的互斥分类，剩余空间自动计算。threads 每行依次为名称、累计 Token、美元费用。用量条按 Token 绘制，金额后的百分比按费用计算。costs 顺序为未缓存输入、缓存读取、输出的美元费用，费用条按金额绘制。累计统计应由调用方提前汇总，显示值独立四舍五入。

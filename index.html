@@ -212,7 +212,7 @@ main{max-width:1180px;padding:28px 32px;margin:auto}.tools{margin-bottom:22px;fl
 @media(max-width:650px){header{flex-wrap:wrap;justify-content:center;gap:9px}nav{width:100%;justify-content:center;gap:2px}nav button,.modes button{font-size:13px;padding:7px 10px}.modes{width:100%;justify-content:space-around}.modes svg{display:none}.stage{padding:0;border:0;background:none}.layout{display:block}.side{display:flex;padding:6px}.side button,.tabs button{width:auto;padding:7px 9px;font-size:12px;gap:4px}.fy[data-fy=mobile]{border:0;border-radius:22px}.fy{--fy-pad:13px!important}.webhead{padding:12px}.webhead .dim{display:none}.fy .fy-bar{gap:5px}.fy .fy-bar strong{font-size:16px}.fy .fy-btn{padding:0 12px}.fy-row{gap:8px!important}.fy .fy-row small{font-size:11px}}
 body{background:#f7f8fa;color:#20242c}
 header{padding:14px max(3vw,22px);border-color:#e6e8ec}
-.brand{gap:10px}.brand:after{content:"2.6";color:#717989;border:1px solid #e1e4ea;padding:1px 6px;border-radius:6px;font:11px/1.5 monospace;letter-spacing:0}
+.brand{gap:10px}.brand:after{content:"2.6.2";color:#717989;border:1px solid #e1e4ea;padding:1px 6px;border-radius:6px;font:11px/1.5 monospace;letter-spacing:0}
 .mark{border-radius:12px;background:linear-gradient(145deg,#414b59,#161a20);box-shadow:0 2px 4px #15191e20,inset 0 1px #fff4}
 nav{gap:5px}nav button{font-size:14px}
 main{max-width:1480px;padding:26px 3vw 40px}
@@ -428,11 +428,127 @@ main{max-width:1480px;padding:26px 3vw 40px}
 .canvas[data-idx] .fy[data-fy]:has([config]){width:100%;max-width:590px;padding:0;background:transparent}
 .canvas[data-idx] .fy[data-fy=mobile]:has([config]){max-width:390px}
 .canvas[data-idx] .fy[data-fy=desktop]:has([config]){max-width:540px}
+.canvas[data-idx="48"] .fy[data-fy]{width:100%;max-width:428px;background:transparent;padding:0}
+.canvas[data-idx="48"] .fy[data-fy=mobile]{max-width:375px}
+.canvas[data-idx="48"] .fy[data-fy=desktop]{max-width:405px}
+@media(min-width:681px){.lib{max-height:max(360px,calc(100vh - 205px));overflow-y:auto;scrollbar-width:thin}}
+.canvas[data-idx="48"]{padding:24px 12px;grid-template-columns:minmax(0,1fr)}
 </style>
 <header><div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 15V7Q5 5 7 5H19M5 11H15M4 19Q8 16 12 18T20 17"/></svg></span>Ferry UI</div><nav></nav></header>
 <main></main><div id="msg" role="status"></div><dialog id="fallback"><p>请复制以下内容</p><textarea readonly></textarea><button onclick="this.parentElement.close()">关闭</button></dialog>
 <dialog id="source"><div class="between"><h2>组件代码</h2><button class="minor" onclick="this.closest('dialog').close()">关闭</button></div><pre></pre><div class="between"><span class="dim">依赖文件见下方代码</span><button data-snippet class="iconbtn">复制代码</button></div></dialog>
-<script>// Ferry UI · data-driven workflow controls
+<script>// Ferry UI · context accounting detail
+(()=>{
+const tag='fy-context-detail'
+if(customElements.get(tag))return
+const sample={
+ capacity:486400, compressions:0, speed:32.6,
+ parts:[['消息',152180],['系统提示',12180],['系统工具',8080],['技能',2080],['规则',2080],['MCP 工具',1780],['未分类',12020]],
+ threads:[['主线程',21100000,11.97394],['子智能体',1726336,1.151436]],
+ cached:22529040,uncached:243065,output:54231,
+ costs:[1.94452,9.011616,2.16924]
+}
+const css=`
+:host{display:block;min-width:0;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--fy-ink,#202126);font-variant-numeric:tabular-nums;--muted:#696b72;--line:#e9eaec}
+*{box-sizing:border-box;min-width:0}
+article{width:100%;background:var(--fy-card,#fff);border:1px solid #20253111;border-radius:var(--fy-radius,16px);box-shadow:0 12px 32px #19233912,0 2px 7px #14203209;container-type:inline-size}
+.inner{padding:16px 17px 14px}
+header,footer,.summary,summary,.launch{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{font-size:15px;font-weight:600;letter-spacing:.15px}
+.badge{border-radius:20px;padding:3px 9px;font-size:12px;font-weight:400;background:#f5f5f6;color:var(--muted)}
+.summary{margin-top:13px;color:var(--muted)}
+strong{font-weight:600;color:var(--fy-ink,#202126)}
+.summary strong{font-size:15px}
+.track{display:flex;overflow:hidden;height:8px;border-radius:20px;background:#e4e5e8;margin:10px 0}
+.track span{background:var(--color)}
+.row{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(53px,auto);gap:10px;padding:4px 0}
+.row>span:first-child{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.row>span:first-child:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--color);flex:none}
+.row>span+span{text-align:right;color:var(--muted);white-space:nowrap}
+.row b{color:var(--fy-ink,#202126);font-weight:550}
+details,footer{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+summary{cursor:pointer;font-size:12px;color:var(--muted);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary strong{font-size:13px}
+summary:hover,summary:focus-visible{color:#21242a}
+summary span:after{content:"";display:inline-block;width:5px;height:5px;vertical-align:3px;margin-left:7px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(-45deg);opacity:.65}
+details[open] summary span:after{transform:rotate(45deg)}
+footer{font-weight:500}
+.launch{border:1px solid #20253220;background:white;color:inherit;cursor:pointer;padding:8px 13px;border-radius:24px;box-shadow:0 2px 5px #151d2809;font:inherit;margin:auto}
+.ring{width:18px;height:18px;border-radius:50%;background:conic-gradient(#4b535e var(--p),#e1e3e7 0);mask:radial-gradient(circle,transparent 45%,black 48%)}
+[popover]{padding:0;background:transparent;color:inherit;border:0;position:fixed;inset:auto;margin:0;width:min(409px,calc(100vw - 20px));border-radius:16px;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 42px #20263125,0 2px 9px #20263114;scrollbar-width:thin}
+[popover] article{box-shadow:none}
+:focus-visible{outline:2px solid #777e8c;outline-offset:3px}
+@container(max-width:345px){.inner{padding:13px 12px}.row{gap:6px;font-size:12px;grid-template-columns:minmax(0,1fr) auto minmax(44px,auto)}.row>span:first-child{gap:5px}.summary{font-size:12px}.summary strong,header{font-size:14px}}
+@container(max-width:286px){.row.money{grid-template-columns:1fr auto}.money span:last-child{grid-column:1/-1}.row{row-gap:0}}
+`
+const safe=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const number=x=>Number.isFinite(x)&&x>=0?x:0
+const sum=(rows,k)=>rows.reduce((n,x)=>n+number(x[k]),0)
+const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1000?(n/1000).toFixed(1)+'k':String(n)
+const money=n=>'$'+n.toFixed(4)
+const pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'—'
+const colors=['#3e65df','#b9602e','#408880','#857356','#838ba1','#596a81','#8b929a']
+const blue='#437fb4',green='#418881',amber='#b06f2d'
+function group(rows,palette,denom=sum(rows,1),byCost=false){
+ const total=sum(rows,byCost?2:1),fee=sum(rows,2)
+ const track=rows.map(([name,n],i)=>'<span style="--color:'+palette[i]+';width:'+(total?100*(byCost?rows[i][2]:n)/total:0)+'%" title="'+safe(name)+' · '+fmt(n)+'"></span>').join('')
+ return '<div class="track" aria-hidden="true">'+track+'</div>'+rows.map(([name,n,c],i)=>{
+  const value=c==null?'<b>'+pct(n,denom)+'</b>':'<b>'+money(c)+'</b> ('+pct(c,fee)+')'
+  return '<div class="row '+(c==null?'':'money')+'" style="--color:'+palette[i]+'"><span>'+safe(name)+'</span><span title="'+n.toLocaleString('en-US')+' Token">'+fmt(n)+'</span><span'+(c!=null?' title="费用及费用占比"':'')+'>'+value+'</span></div>'
+ }).join('')
+}
+const section=(title,total,body)=>'<details open><summary><span>'+title+'</span><strong>'+total+'</strong></summary>'+body+'</details>'
+class ContextDetail extends HTMLElement{
+ static get observedAttributes(){return ['variant','popup']}
+ constructor(){super();this.attachShadow({mode:'open'})}
+ connectedCallback(){this.render()}
+ disconnectedCallback(){this.stop?.()}
+ attributeChangedCallback(){if(this.isConnected)this.render()}
+ set data(value){this._data=value;if(this.isConnected)this.render()}
+ get data(){return structuredClone(this._data??(this.getAttribute('variant')==='2'?{capacity:486400}:sample))}
+ render(){
+  this.stop?.()
+  const d=this.data,r=this.shadowRoot
+  const parts=(d.parts||[]).map(([name,n])=>[name,number(n)])
+  const used=sum(parts,1),cap=number(d.capacity),free=Math.max(cap-used,0)
+  const threads=(d.threads||[]).map(([name,n,c])=>[name,number(n),number(c)])
+  const input=number(d.cached)+number(d.uncached)
+  const fees=['未缓存输入','缓存读取','输出'].map((name,i)=>[name,number([d.uncached,d.cached,d.output][i]),number(d.costs?.[i])])
+  const suffix=threads.length>1?'（含子智能体）':''
+  const content='<article aria-label="上下文信息详情"><div class="inner"><header>上下文信息详情<span class="badge">已压缩 '+number(d.compressions)+' 次</span></header>'+
+   '<div class="summary"><strong>已使用 '+pct(used,cap)+'</strong><span>'+fmt(used)+' / '+fmt(cap)+' Token</span></div>'+
+   group([...parts,['剩余空间',free]],[...parts.map((_,i)=>colors[i%colors.length]),'#dfe0e3'],cap)+
+   (used>cap?'<strong>超出容量 '+fmt(used-cap)+' Token</strong>':'')+
+   (threads.length?section('会话累计用量',fmt(sum(threads,1)),group(threads,threads.map((_,i)=>[blue,green,...colors][i%9]))):'')+
+   (d.cached!=null||d.uncached!=null?section('会话输入统计'+suffix,fmt(input),group([['缓存命中',number(d.cached)],['缓存未命中',number(d.uncached)]],[blue,amber])):'')+
+   (d.costs?section('会话预估费用'+suffix,money(sum(fees,2)),group(fees,[blue,green,'#815ac9'],undefined,true)):'')+
+   '<footer>会话平均速度（估算）<strong>'+(d.speed==null?'—':number(d.speed).toFixed(1)+' Token/s')+'</strong></footer></div></article>'
+  const pop=(this.hasAttribute('popup')||this.getAttribute('variant')==='1')&&HTMLElement.prototype.showPopover
+  r.innerHTML='<style>'+css+'</style>'+(pop?'<button class="launch" popovertarget="usage"><span class="ring" style="--p:'+Math.min(100,cap?used/cap*100:0)+'%"></span>上下文 '+pct(used,cap)+'</button><div id="usage" popover>'+content+'</div>':content)
+  if(!pop)return
+  const panel=r.querySelector('#usage'),button=r.querySelector('button')
+  const place=()=>{
+   const b=button.getBoundingClientRect(),above=b.top-18,below=innerHeight-b.bottom-18
+   const up=above>below
+   panel.style.maxHeight=Math.max(96,Math.max(above,below))+'px'
+   panel.style.left=Math.max(10,Math.min(innerWidth-panel.offsetWidth-10,b.left+b.width/2-panel.offsetWidth/2))+'px'
+   panel.style.top=(up?b.top-panel.offsetHeight-8:b.bottom+8)+'px'
+  }
+  panel.ontoggle=()=>{
+   this.stop?.()
+   if(!panel.matches(':popover-open'))return
+   const ac=new AbortController(),obs=new ResizeObserver(place)
+   obs.observe(panel);place()
+   window.addEventListener('resize',place,{signal:ac.signal})
+   window.addEventListener('scroll',e=>{if(!e.composedPath().includes(panel))panel.hidePopover()},{capture:true,signal:ac.signal})
+   this.stop=()=>{ac.abort();obs.disconnect()}
+  }
+ }
+}
+customElements.define(tag,ContextDetail)
+})()
+</script><script>// Ferry UI · data-driven workflow controls
 (()=>{
 const css=`
 :host{display:block;container-type:inline-size;font:400 13px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--fy-ink,#23262b);--muted:#69727f;--edge:#e9ebef;--wash:#f4f5f7;--dark:var(--fy-accent,#343639);font-variant-numeric:tabular-nums}
@@ -1302,11 +1418,14 @@ const list=[
 ["推荐卡片", "Feature", "star", ["推荐一", "推荐二"], "展示简介、指标和本地安装状态。"], ["排行列表", "Ranking", "sort", ["使用量", "收藏数"], "按不同指标排序，支持切换安装状态。"], ["扩展目录", "Catalog", "folder", ["发现", "内置"], "按类别、来源和热度过滤。安装仅更新本地状态。"], ["脱敏概览", "Privacy", "lock", ["7 天", "30 天"], "汇总卡、微型柱图与处理路径。"], ["分步演示", "Walkthrough", "play", ["开始", "结束"], "播放、暂停、拖动和跳转到指定步骤。"], ["脱敏记录", "Audit", "eyeoff", ["按请求", "按值"], "筛选来源、搜索字段并展开记录。"], ["额度趋势", "Trend", "sliders", ["已用", "剩余"], "三条阶梯线，虚线表示演示预测。"], ["网关状态", "Gateway", "server", ["本机", "共享"], "切换示例范围与地址，演示状态更新。"], null /* 保留编号 31，避免后续组件错位 */, ["条数菜单", "Pages", "chevD", ["20 条", "10 条"], "带勾选状态的单选菜单。"], ["调用记录", "Calls", "doc", ["20 条", "10 条"], "更改每批条数、加载更多及展开详情。"], ["路由决策", "Trace", "send", ["主通道", "备用"], "切换示例路径和响应时间。"], ["上下文分布", "Context", "ruler", ["面积", "列表"], "按占用量着色并查看细分比例。"], ["服务商选择", "Providers", "globe", ["全部", "已选"], "分组搜索、自定义名称与单选。"], ["接入表单", "Endpoint", "gear", ["基础", "高级"], "分组表单、参数预设和动态字段。"], ["桌面导航", "Windowbar", "toolbar", ["助手", "会话"], "分段导航、搜索和置顶状态。"], ["助手管理行", "Agentsheet", "monitor", ["本机", "其他设备"], "展开行内配置并修改分档模型。"]
 ,
 ["记录检索", "Finder", "search", ["全部", "已收藏"], "搜索标题与正文，点击标题展开详情，星标可切换收藏。"], ["分配矩阵", "Matrix", "sliders", ["部分", "全选"], "单格分配或按列批量选择。短横线表示部分选中。"], ["双向选择", "Transfer", "folder", ["可选", "已选"], "在两个集合间加入或移出项目。"], ["优先顺序", "Priority", "sort", ["默认", "倒序"], "逐项调整顺序，首尾按钮自动禁用。"], ["行级差异", "Compare", "doc", ["完整", "仅变更"], "传入已标注的差异行，按类型着色并统计。"], ["建议审核", "Review", "sparkle", ["待处理", "已处理"], "逐项采纳或忽略，在已处理列表中撤销。"], ["方案切换", "Profiles", "gear", ["日常", "专注"], "从一组预设中选择一个，向外发送变更事件。"], ["版本历史", "Snapshots", "rotate", ["最新", "较早"], "查看变更摘要并选择版本，由宿主应用处理恢复。"]
+,
+['上下文详情','Context Detail','doc',['详情卡片','点击弹出','空会话'],'点击分组标题可折叠。累计用量条按 Token 分配，金额后是费用占比。示例数据仅供预览。']
 ];
-let item=40,variant=0,backdrop=0,hiddenSample=false;
+let item=48,variant=0,backdrop=0,hiddenSample=false;
 const art='<div class="art"><svg viewBox="0 0 760 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ice" x1="0" y1="1" x2=".65" y2=".1"><stop stop-color="#7698bb"/><stop offset="1" stop-color="#e9f5fc"/></linearGradient><linearGradient id="mist" x1="0" y1=".2" x2="1" y2=".8"><stop stop-color="#f5faff"/><stop offset=".6" stop-color="#a6c4dc"/><stop offset="1" stop-color="#6386ad"/></linearGradient><linearGradient id="wave" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fdfefe"/><stop offset=".55" stop-color="#b3cde4"/><stop offset="1" stop-color="#91a5c5"/></linearGradient></defs><g stroke="#ffffff99" stroke-width="1.2"><path fill="url(#ice)" d="M-20 120 Q180 350 446 144 T820 20V550H-20Z"/><path fill="url(#mist)" d="M-10 420 C180 186 448 444 792 40V520H-10Z"/><path fill="url(#wave)" d="M-10 252 C140 544 510 185 816 418V520H-10Z"/><path fill="url(#ice)" d="M-10 490 Q155 370 406 423T790 332V520H-10Z"/></g></svg></div>';
 const extras=['quota', 'accounts', 'rules', 'metrics', 'usage', 'heatmap', 'routes', 'preferences','feature','ranking','catalog','privacy','walkthrough','audit','trend','gateway','models','pages','calls','trace','context','providers','endpoint','windowbar','agentsheet'];
 function sample(){
+if(item===48)return '<fy-context-detail variant="'+variant+'"></fy-context-detail>';
 if(item>=40){
  const n=item-40,tag='fy-'+["finder", "matrix", "transfer", "priority", "compare", "review", "profiles", "snapshots"][n],data=[{"title": "项目记录", "items": [{"name": "移动端交互评审", "text": "筛选器与底部面板的调整", "detail": "筛选器保留上次选择，底部面板支持滑动关闭。", "time": "10:36", "pinned": true}, {"name": "资料归档", "text": "整理本周设计稿和交付文件", "detail": "按月份整理原稿，并保留修改记录。", "time": "昨天"}, {"name": "图标规范", "text": "统一工具栏中的线条粗细", "detail": "小尺寸图标统一使用 1.5 像素线宽。", "time": "周一"}]}, {"title": "资料分配", "columns": ["设计", "研发", "运营"], "items": [{"name": "品牌素材", "values": [true, false, true]}, {"name": "交互原型", "values": [true, true, false]}, {"name": "接口文档", "values": [false, true, false]}, {"name": "发布清单", "values": [true, true, true]}]}, {"title": "资料选择", "items": [{"name": "组件规范", "text": "18 个文件"}, {"name": "项目模板", "text": "6 个文件", "selected": true}, {"name": "插画资源", "text": "24 个文件"}, {"name": "共享图标", "text": "62 个文件"}]}, {"title": "检索优先级", "items": [{"name": "当前项目", "text": "优先检索工作目录"}, {"name": "团队资料", "text": "共享知识库"}, {"name": "个人收藏", "text": "已保存的文档"}]}, {"title": "版本对比", "caption": "v1.3 → v1.4", "items": [{"type": "same", "text": "布局设置"}, {"type": "del", "text": "卡片圆角  12 px"}, {"type": "add", "text": "卡片圆角  18 px"}, {"type": "same", "text": "行间距    12 px"}, {"type": "add", "text": "触控区域  44 px"}, {"type": "same", "text": "外观      跟随系统"}]}, {"title": "整理建议", "items": [{"name": "合并相似标签", "text": "将「设计稿」归入「设计」"}, {"name": "补充项目说明", "text": "从最近的评审中提取摘要"}, {"name": "归档旧版原型", "text": "保留最后一个发布版本", "status": "skip"}]}, {"title": "工作方案", "active": 0, "items": [{"name": "日常", "text": "全部消息 · 标准布局"}, {"name": "专注", "text": "仅重要提醒 · 隐藏侧栏"}, {"name": "演示", "text": "暂停通知 · 放大文字"}]}, {"title": "历史版本", "active": 0, "items": [{"name": "今天 10:36", "text": "手动保存 · 1.4 MB", "detail": "优化面板与筛选器。"}, {"name": "昨天 18:20", "text": "自动保存 · 1.3 MB", "detail": "更新团队资料与图标。"}, {"name": "周一 09:00", "text": "初始版本 · 1.1 MB", "detail": "建立初始项目结构。"}]}][n]
  if(variant){if(n===1)data.items.forEach(x=>x.values.fill(true));else if(n===3)data.items.reverse();else if(n>5)data.active=1;else data.mode=1}
@@ -1339,11 +1458,12 @@ let [cn,en,ic,opts,desc]=list[item],m=modes[mode],p=T.platform[m],details=[
 [['轨道高度','5 px'],['滑块','33 × 22']],
 [['名称上限','48 字符'],['对齐','右对齐']],
 [['最小高度','42 px'],['图标间距','9 px']],
-[['最小高度',p.button+' px'],['水平内边距','13 px']],[['弹层宽度','204 px'],['背景模糊','17 px'],['菜单圆角','30 px']],[['列表行高','44 px'],['圆角','16 px']],[['强度档位','6'],['开关','43 × 21']],[['筛选栏','46 px'],['列表行高','38 px']],[['圆环直径', '40 px'], ['卡片圆角', '15 px']],[['进度条', '4 px'], ['卡片圆角', '15 px']],[['开关', '36 × 20'], ['卡片圆角', '15 px']],[['指标数', '4'], ['卡片圆角', '15 px']],[['图表高度', '130 px'], ['卡片圆角', '15 px']],[['时间跨度', '26 周'], ['卡片圆角', '15 px']],[['中间节点', '42 px'], ['卡片圆角', '15 px']],[['行高', '54 px'], ['卡片圆角', '15 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','18 px'],['内容边距','12–18 px']],[['卡片圆角','18 px'],['内容边距','12–18 px']],[['卡片圆角','18 px'],['内容边距','12–18 px']],[['卡片圆角','18 px'],['内容边距','12–18 px']],[['卡片圆角','18 px'],['内容边距','12–18 px']],[['卡片圆角','18 px'],['内容边距','12–18 px']],[['卡片圆角','18 px'],['内容边距','12–18 px']],[['卡片圆角','18 px'],['内容边距','12–18 px']]][item];
-let side=[40,41,42,43,44,45,46,47,23,24,25,26,27,28,29,30,32,33,34,35,36,37,38,39,15,16,17,18,19,20,21,22,12,13,14,3,8,11,10,0,1,2,4,5,6,7,9].map(i=>{let [n,e,g]=list[i];return ({40:'<h4>检索与分配</h4>',44:'<h4>变更与版本</h4>',23:'<h4>扩展与发现</h4>',26:'<h4>隐私与统计</h4>',30:'<h4>网关与路由</h4>',36:'<h4>接入与桌面</h4>',15:'<h4>额度与用量</h4>',21:'<h4>路由与设置</h4>',12:'<h4>Agent 管理</h4>',0:'<h4>浮层与反馈</h4>',3:'<h4>表单与导航</h4>',4:'<h4>基础控件</h4>'}[i]||'')+'<button data-item="'+i+'" aria-pressed="'+(item===i)+'">'+I[g]+n+'</button>'}).join('');
+[['最小高度',p.button+' px'],['水平内边距','13 px']],[['弹层宽度','204 px'],['背景模糊','17 px'],['菜单圆角','30 px']],[['列表行高','44 px'],['圆角','16 px']],[['强度档位','6'],['开关','43 × 21']],[['筛选栏','46 px'],['列表行高','38 px']],[['圆环直径', '40 px'], ['卡片圆角', '15 px']],[['进度条', '4 px'], ['卡片圆角', '15 px']],[['开关', '36 × 20'], ['卡片圆角', '15 px']],[['指标数', '4'], ['卡片圆角', '15 px']],[['图表高度', '130 px'], ['卡片圆角', '15 px']],[['时间跨度', '26 周'], ['卡片圆角', '15 px']],[['中间节点', '42 px'], ['卡片圆角', '15 px']],[['行高', '54 px'], ['卡片圆角', '15 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','15 px'],['内容边距','16 px']],[['卡片圆角','18 px'],['内容边距','12–18 px']],[['卡片圆角','18 px'],['内容边距','12–18 px']],[['卡片圆角','18 px'],['内容边距','12–18 px']],[['卡片圆角','18 px'],['内容边距','12–18 px']],[['卡片圆角','18 px'],['内容边距','12–18 px']],[['卡片圆角','18 px'],['内容边距','12–18 px']],[['卡片圆角','18 px'],['内容边距','12–18 px']],[['卡片圆角','18 px'],['内容边距','12–18 px']],[['卡片圆角','16 px'],['分段条高度','8 px'],['内容边距','12–17 px']]][item];
+let side=[40,41,42,43,44,45,46,47,23,24,25,26,27,28,29,30,32,33,34,35,48,36,37,38,39,15,16,17,18,19,20,21,22,12,13,14,3,8,11,10,0,1,2,4,5,6,7,9].map(i=>{let [n,e,g]=list[i];return ({40:'<h4>检索与分配</h4>',44:'<h4>变更与版本</h4>',23:'<h4>扩展与发现</h4>',26:'<h4>隐私与统计</h4>',30:'<h4>网关与路由</h4>',36:'<h4>接入与桌面</h4>',15:'<h4>额度与用量</h4>',21:'<h4>路由与设置</h4>',12:'<h4>Agent 管理</h4>',0:'<h4>浮层与反馈</h4>',3:'<h4>表单与导航</h4>',4:'<h4>基础控件</h4>'}[i]||'')+'<button data-item="'+i+'" aria-pressed="'+(item===i)+'">'+I[g]+n+'</button>'}).join('');
 return '<div class="studio"><aside class="lib">'+side+'</aside><div><div class="workspace"><div class="headline"><h2>'+cn+'<small>'+en+'</small></h2><div class="flex"><button class="minor" data-source title="查看代码" aria-label="查看代码">'+I.term+' 代码</button><button class="iconbtn" data-snippet>'+I.copy+' 复制</button></div></div><div class="canvas" data-idx="'+item+'" data-bg="'+backdrop+'">'+(backdrop===0?art:'')+'<div class="fy" data-fy="'+m+'">'+(hiddenSample?'<button class="fy-btn" data-repeat>重新演示</button>':sample())+'</div></div><div class="bottomline"><div class="flex">背景　'+['linear-gradient(140deg,#e2f3ff,#7199be)','#f2f2f7','#fff'].map((c,i)=>'<button class="bgbtn" style="background:'+c+'" data-bgmode="'+i+'" aria-label="'+['冰蓝','浅灰','纯白'][i]+'" aria-pressed="'+(i===backdrop)+'"></button>').join('')+'</div><button data-repeat>'+I.sync+' 重置预览</button></div></div><p class="caption">'+desc+'</p></div><aside class="panel"><h3>组件状态</h3><div class="states">'+opts.map((n,i)=>'<button data-variant="'+i+'" aria-pressed="'+(i===variant)+'">'+n+'</button>').join('')+'</div><hr><h3>设计参数</h3><div class="specs">'+[...details,['正文字号',(item>=12?13:p.font)+' px'],item>=15?['说明文字','12 px']:['行高基准',(item>=12?44:p.row)+' px']].map(([k,x])=>'<div class="between"><span>'+k+'</span><b>'+x+'</b></div>').join('')+'</div><hr><h3>主题颜色</h3><div class="specs">'+['accent','surface','canvas'].map((k,i)=>'<button style="width:100%" class="between" data-color="'+T.color[k]+'"><span>'+['主色','卡片','页面'][i]+'</span><b><i class="chip" style="background:'+T.color[k]+'"></i>'+T.color[k]+'</b></button>').join('')+'</div><button class="minor" data-page="2">全部设计变量 '+I.chevR+'</button></aside></div>'
 }
 function getCode(){
+if(item===48)return '<script src="context-detail.js" defer><'+'/script>\n'+sample();
 if(item>=40)return '<script src="workflow.js" defer><'+'/script>\n'+sample();
 if(item>=23)return '<script src="console.js" defer><'+'/script>\n'+sample();
 if(item>=15)return '<script src="insights.js" defer><'+'/script>\n'+sample();
@@ -1388,7 +1508,7 @@ let tab='<div class="modes">'+titles.map((n,i)=>'<button data-mode="'+i+'" aria-
 let m=modes[mode];
 main.innerHTML='<div class="tools"><div><h1>'+['三端预览','组件工作台','设计变量','线性图标'][page]+'</h1><p>'+['选择设备并调整设置，切换平台后继续体验。','选择组件，切换状态与平台，查看实际效果。','点击色块复制色值。手机端为原型基准，另外两端为适配建议。','从 v2 原型提取，点击图标复制 SVG。'][page]+'</p></div>'+(page<2?tab:'')+'</div>';
 if(page===0){main.innerHTML+=preview();filterCards();restoreDraft()}
-if(page===1){main.innerHTML+=studio();let sel=q('.lib [aria-pressed=true]');q('.lib').scrollLeft=sel.offsetLeft-q('.lib').offsetLeft-15}
+if(page===1){main.innerHTML+=studio();let sel=q('.lib [aria-pressed=true]');q('.lib').scrollLeft=sel.offsetLeft-q('.lib').offsetLeft-15;if(innerWidth>680)q(".lib").scrollTop=sel.offsetTop-q(".lib").offsetTop-170}
 if(page===2)main.innerHTML+='<h2>颜色</h2><div class="swatches">'+Object.entries(T.color).map(([k,c])=>'<button data-color="'+c+'"><i style="background:'+c+'"></i><b>'+k+'</b><br>'+c+'</button>').join('')+'</div>'+modes.map((k,i)=>'<h2>'+titles[i]+'</h2>'+metrics(k)).join('')+['size','motion'].map(k=>'<h2>'+(k==='size'?'共享尺寸':'动效时长')+'</h2><div class="kpis">'+Object.entries(T[k]).map(([n,x])=>'<span>'+n+'<b>'+x+(k==='size'?' px':' ms')+'</b></span>').join('')+'</div>').join('');
 if(page===3)main.innerHTML+='<div class="icons">'+Object.entries(I).map(([k,s])=>'<button data-icon="'+k+'">'+s+'<br>'+k+'</button>').join('')+'</div>'}
 function popup(btn,k){
@@ -1408,7 +1528,7 @@ if(a.item!=null){item=+a.item;choose(0);return showStudio()}
 else if(a.variant!=null){choose(+a.variant);return showStudio()}
 else if(a.repeat!=null){Object.assign(v,defaults);choose(0);return showStudio()}
 else if(a.bgmode!=null){backdrop=+a.bgmode;let el=q('.canvas');el.dataset.bg=backdrop;el.querySelector('.art')?.remove();if(!backdrop)el.insertAdjacentHTML('afterbegin',art);return}
-else if(a.source!=null){q('#source .dim').textContent=item>=40?'引入 workflow.js 即可使用':item>=23?'引入 console.js 即可使用':item>=15?'引入 insights.js 即可使用':'依赖文件见代码';q('#source pre').textContent=getCode();q('#source').showModal();return}
+else if(a.source!=null){q('#source .dim').textContent=item===48?'引入 context-detail.js 即可使用':item>=40?'引入 workflow.js 即可使用':item>=23?'引入 console.js 即可使用':item>=15?'引入 insights.js 即可使用':'依赖文件见代码';q('#source pre').textContent=getCode();q('#source').showModal();return}
 else if(a.snippet!=null){q('#source').close();return copy(getCode())}
 else if(a.choice!=null){v.orientation=choices.orientation[a.choice];variant=1;return showStudio()}
 else if(a.demo!=null){message(a.demo);if(item===1){hiddenSample=true;showStudio()}return}

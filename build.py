@@ -19,7 +19,7 @@ for swift in [True,False]:
   out+=f'    static let {k}Ms = {v}\n' if swift else f'    const val {k}Ms = {v}\n'
  (root/'native'/('Ferry.swift' if swift else 'Ferry.kt')).write_text(out+'}\n')
 icons={p.stem:p.read_text() for p in sorted((root/'icons').glob('*.svg'))}
-page=(root/'preview.template.html').read_text().replace('_WORKFLOW_', (root/'workflow.js').read_text()).replace('_CONSOLE_', (root/'console.js').read_text()).replace('_INSIGHTS_', (root/'insights.js').read_text()).replace('_AGENT_',(root/'agent-panel.js').read_text()).replace('_DEVICE_', (root/'device.js').read_text()).replace('_CSS_',(root/'ferry.css').read_text()).replace('_TOKENS_',json.dumps(t)).replace('_ICONS_',json.dumps(icons))
+page=(root/'preview.template.html').read_text().replace('_DETAIL_', (root/'context-detail.js').read_text()).replace('_WORKFLOW_', (root/'workflow.js').read_text()).replace('_CONSOLE_', (root/'console.js').read_text()).replace('_INSIGHTS_', (root/'insights.js').read_text()).replace('_AGENT_',(root/'agent-panel.js').read_text()).replace('_DEVICE_', (root/'device.js').read_text()).replace('_CSS_',(root/'ferry.css').read_text()).replace('_TOKENS_',json.dumps(t)).replace('_ICONS_',json.dumps(icons))
 (root/'index.html').write_text(page)
 (root/'examples/insights.html').write_text((root/'insights.template.html').read_text().replace('_INSIGHTS_',(root/'insights.js').read_text()))
 
