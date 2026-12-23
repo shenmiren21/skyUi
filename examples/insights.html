@@ -14,7 +14,7 @@ main{max-width:1530px;margin:auto;padding:32px 3.5vw 48px}header,button,nav,h2,.
 </div></main><script>/* Independent local Web Components. See INSIGHTS.md for data shapes. */
 (()=>{
 const css=`
-:host{display:block;container-type:inline-size;color:#24262b;font:400 13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;--line:#e9eaed;--muted:#696e78;--green:var(--fy-chart,#078668);--dark:var(--fy-accent,#343639)}
+:host{display:block;container-type:inline-size;color:#24262b;font:400 var(--fy-compact-font,13px)/1.5 var(--fy-family,system-ui,sans-serif);font-variant-numeric:tabular-nums;--line:#e9eaed;--muted:#696e78;--green:var(--fy-chart,#078668);--dark:var(--fy-accent,#006eda)}
 *{box-sizing:border-box}button,input,select{font:inherit;color:inherit;min-width:0}button{border:none;background:none;padding:0;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #3784c5;outline-offset:1px}button:disabled{opacity:.35;cursor:default}
 section,.panel{background:white;box-shadow:0 1px 3px #17233107,0 0 0 .75px #1e304419;border-radius:15px;padding:15px;position:relative}
 h3,p{margin:0}h3{font-size:14px;font-weight:600}b{font-weight:600}small,.sub{font-size:12px;color:var(--muted)}
@@ -34,7 +34,7 @@ h3,p{margin:0}h3{font-size:14px;font-weight:600}b{font-weight:600}small,.sub{fon
 .rule{display:flex;justify-content:space-between;align-items:center;min-height:32px;gap:12px;cursor:pointer}
 .rule input{appearance:none;position:relative;width:36px;height:20px;margin:0;flex:none;border-radius:20px;background:#e4e6e9;cursor:pointer}
 .rule input:after{content:"";position:absolute;left:2px;top:2px;width:19px;height:16px;border-radius:16px;background:white;box-shadow:0 1px 3px #12192522;transition:transform .2s}
-.rule input:checked{background:var(--dark)}.rule input:checked:after{transform:translateX(13px)}
+.rule input:checked{background:var(--fy-switch-on,#34c759)}.rule input:checked:after{transform:translateX(13px)}
 .rule:has(:disabled){opacity:.45;cursor:default}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .stat{padding:11px 9px}.stat+.stat{border-left:1px solid var(--line)}.stat b{display:block;font-size:clamp(15px,4cqw,19px);margin:2px 0;letter-spacing:-.4px;overflow-wrap:anywhere}.stat small{font-size:11px}

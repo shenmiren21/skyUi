@@ -10,7 +10,7 @@ const sample={
  costs:[1.94452,9.011616,2.16924]
 }
 const css=`
-:host{display:block;min-width:0;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--fy-ink,#202126);font-variant-numeric:tabular-nums;--muted:#696b72;--line:#e9eaec}
+:host{display:block;min-width:0;font:400 var(--fy-compact-font,13px)/1.45 var(--fy-family,system-ui,sans-serif);color:var(--fy-ink,#202126);font-variant-numeric:tabular-nums;--muted:#696b72;--line:#e9eaec}
 *{box-sizing:border-box;min-width:0}
 article{width:100%;background:var(--fy-card,#fff);border:1px solid #20253111;border-radius:var(--fy-radius,16px);box-shadow:0 12px 32px #19233912,0 2px 7px #14203209;container-type:inline-size}
 .inner{padding:16px 17px 14px}

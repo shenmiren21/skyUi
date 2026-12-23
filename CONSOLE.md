@@ -1,6 +1,6 @@
 # 管理界面组件
 
-复制 console.js 到页面同级目录，使用浏览器原生自定义元素。样式封装在 Shadow DOM 中。用 CSS 变量 --fy-accent 调整深灰强调色。组件根据容器宽度排版。
+复制 console.js 到页面同级目录，使用浏览器原生自定义元素。样式封装在 Shadow DOM 中。用 CSS 变量 --fy-accent 调整蓝色强调色。组件根据容器宽度排版。
 
 ~~~html
 <script src="./console.js" defer></script>

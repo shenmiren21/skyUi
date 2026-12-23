@@ -1,7 +1,7 @@
 // Ferry UI · data-driven workflow controls
 (()=>{
 const css=`
-:host{display:block;container-type:inline-size;font:400 13px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--fy-ink,#23262b);--muted:#69727f;--edge:#e9ebef;--wash:#f4f5f7;--dark:var(--fy-accent,#343639);font-variant-numeric:tabular-nums}
+:host{display:block;container-type:inline-size;font:400 var(--fy-compact-font,13px)/1.55 var(--fy-family,system-ui,sans-serif);color:var(--fy-ink,#23262b);--muted:#69727f;--edge:#e9ebef;--wash:#f4f5f7;--dark:var(--fy-accent,#006eda);font-variant-numeric:tabular-nums}
 *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
 main{background:var(--fy-card,#fff);border:1px solid #1628411a;border-radius:var(--fy-radius,18px);box-shadow:0 2px 5px #17213b05;padding:0 18px 6px}
 header,section,footer,.line,.choice,label,button{display:flex;align-items:center;gap:10px}

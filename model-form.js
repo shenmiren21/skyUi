@@ -7,7 +7,7 @@ const presets=[
  ['自定义接口','',['chat-model','reasoning-model']]
 ]
 const style=`
-:host{display:block;container-type:inline-size;color:#25262b;font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;--edge:#dcdee3;--dim:#72757e;--dark:var(--fy-accent,#303237)}
+:host{display:block;container-type:inline-size;color:#25262b;font:400 var(--fy-compact-font,13px)/1.5 var(--fy-family,system-ui,sans-serif);--edge:#dcdee3;--dim:#72757e;--dark:var(--fy-accent,#006eda)}
 *{box-sizing:border-box;min-width:0}
 form{display:grid;gap:15px;padding:20px;background:var(--fy-card,#fff);border-radius:var(--fy-radius,18px);border:1px solid #19223112;box-shadow:0 6px 24px #2635500c}
 label,.label{display:block;font-weight:500;color:#43454c;margin-bottom:6px}
@@ -39,7 +39,7 @@ em{font-weight:500;line-height:1.7;font-style:normal;font-size:11px;border-radiu
 .token button{border:0;border-radius:0}
 .token button+button{padding:3px 9px;font:15px sans-serif;flex:none}
 .token.active button{background:var(--dark);color:white}
-.token.active button:hover,.primary:hover:enabled{background:#464950}
+.token.active button:hover,.primary:hover:enabled{background:#005cbc}
 small,output{display:block;color:var(--dim);font-size:12px;margin-top:7px}
 output{margin:0;overflow-wrap:anywhere}
 output:empty{display:none}

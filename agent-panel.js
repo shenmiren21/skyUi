@@ -9,7 +9,7 @@ const css=`
 :host([standalone]) .shell.picking .card{display:none}
 :host([standalone]) .shell.picking .picker{position:relative;inset:auto;height:435px}
 
-:host{display:block;min-width:0;container-type:inline-size;--ink:#21232a;--muted:#656975;--line:#21293a12;--base:#f2f2f7;--strong:var(--fy-accent,#343639);font:400 13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+:host{display:block;min-width:0;container-type:inline-size;--ink:#21232a;--muted:#656975;--line:#21293a12;--base:#f2f2f7;--strong:var(--fy-accent,#006eda);font:400 var(--fy-compact-font,13px)/1.45 var(--fy-family,system-ui,sans-serif);color:var(--ink)}
 *{box-sizing:border-box}button,input,select{font:inherit;color:inherit;min-width:0}button{background:transparent;border:0;cursor:pointer;padding:0}svg{width:16px;height:16px;flex:none;vertical-align:middle}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #6a89ac;outline-offset:-2px}
 .shell{position:relative;background:linear-gradient(145deg,#fafafd,#efeff4);box-shadow:0 0 0 .7px #29323d27,inset 0 1px white,0 18px 50px -16px #14264056;border-radius:24px;overflow:hidden;padding:13px 12px 0}
@@ -38,7 +38,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .split{min-height:36px}.split span{min-width:0}.detail .minor{font-size:11.5px}
 .switch{position:relative;width:43px;height:21px;border-radius:40px;background:#cccfd6;flex:none;transition:background .2s}
 .switch:after{content:"";position:absolute;width:24px;height:17px;border-radius:10px;background:white;top:2px;left:2px;box-shadow:0 1px 3px #0002;transition:transform .23s}
-.switch[aria-checked=true]{background:var(--strong)}.switch[aria-checked=true]:after{transform:translateX(15px)}
+.switch[aria-checked=true]{background:var(--fy-switch-on,#34c759)}.switch[aria-checked=true]:after{transform:translateX(15px)}
 .model{background:white;padding:0 10px;min-height:34px;width:100%;box-shadow:0 1px 3px #282c3710,0 0 0 .7px #22273422;border-radius:10px;margin:7px 0;text-align:left}
 .model .minor{min-width:54px}.model:hover,.tools button:hover{box-shadow:0 0 0 1px #bcc5d0}
 .range{appearance:none;display:block;width:100%;height:24px;cursor:pointer;margin:0;background:transparent}

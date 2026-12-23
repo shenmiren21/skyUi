@@ -1,11 +1,11 @@
 .fy{
-  --fy-canvas:#F2F2F7;
+  --fy-canvas:#F5F5F7;
   --fy-surface:#FFFFFF;
-  --fy-ink:#202124;
+  --fy-ink:#171717;
   --fy-label:#111115;
-  --fy-muted:#646469;
-  --fy-line:#E6E6E8;
-  --fy-accent:#343639;
+  --fy-muted:#66666B;
+  --fy-line:#E8E8EA;
+  --fy-accent:#006EDA;
   --fy-disabled:#A2A2A8;
   --fy-danger:#B32228;
   --fy-off:#C4C5C7;
@@ -14,6 +14,10 @@
   --fy-orange:#F07D1A;
   --fy-teal:#1AA6A0;
   --fy-indigo:#6257E7;
+  --fy-bubble:#0098FF;
+  --fy-switch-on:#34C759;
+  --fy-link:#0968C7;
+  --fy-selection:#E6F3FF;
   --fy-sheet:37px;
   --fy-menu:30px;
   --fy-dialog:32px;
@@ -29,23 +33,35 @@
   --fy-blur-dialog:24px;
   --fy-gap:12px;
   --fy-caption:12px;
-  --fy-press:150ms;
-  --fy-switch:230ms;
-  --fy-sheet-duration:460ms;
+  --fy-press:100ms;
+  --fy-switch:220ms;
+  --fy-sheet-duration:380ms;
+  --fy-expand:220ms;
+  --fy-pulse:1400ms;
   --fy-pad:18px;
   --fy-row:47px;
   --fy-detail:60px;
   --fy-radius:24px;
-  --fy-font:15px;
+  --fy-font:16px;
   --fy-button:40px;
+  --fy-nav-font:17px;
+  --fy-chat-font:17px;
+  --fy-input-font:16px;
+  --fy-note-font:13px;
+  --fy-compact-font:15px;
 }
 .fy[data-fy="mobile"]{
   --fy-pad:18px;
   --fy-row:47px;
   --fy-detail:60px;
   --fy-radius:24px;
-  --fy-font:15px;
+  --fy-font:16px;
   --fy-button:40px;
+  --fy-nav-font:17px;
+  --fy-chat-font:17px;
+  --fy-input-font:16px;
+  --fy-note-font:13px;
+  --fy-compact-font:15px;
 }
 .fy[data-fy="web"]{
   --fy-pad:24px;
@@ -54,6 +70,11 @@
   --fy-radius:20px;
   --fy-font:15px;
   --fy-button:40px;
+  --fy-nav-font:18px;
+  --fy-chat-font:16px;
+  --fy-input-font:15px;
+  --fy-note-font:13px;
+  --fy-compact-font:14px;
 }
 .fy[data-fy="desktop"]{
   --fy-pad:16px;
@@ -62,6 +83,11 @@
   --fy-radius:14px;
   --fy-font:14px;
   --fy-button:32px;
+  --fy-nav-font:16px;
+  --fy-chat-font:15px;
+  --fy-input-font:14px;
+  --fy-note-font:12px;
+  --fy-compact-font:13px;
 }
 /* Scoped primitives. Place data-fy on the .fy root. */
 .fy{color:var(--fy-ink);background:var(--fy-canvas);font:400 var(--fy-font)/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
@@ -84,7 +110,7 @@
 .fy .fy-input,.fy .fy-select{border:0;background:transparent;min-width:0;max-width:65%;padding:4px 0;text-align:right;text-align-last:right;margin-left:auto;color:var(--fy-accent)}
 .fy .fy-input{flex:1;text-align-last:auto}
 .fy .fy-switch{appearance:none;cursor:pointer;flex:none;position:relative;width:var(--fy-track);height:var(--fy-track-height);border:0;border-radius:99px;background:var(--fy-off);margin:0 0 0 auto;transition:background var(--fy-switch)}
-.fy .fy-switch:checked{background:var(--fy-accent)}
+.fy .fy-switch:checked{background:var(--fy-switch-on,#34c759)}
 .fy .fy-switch:after{content:"";position:absolute;left:var(--fy-inset);top:var(--fy-inset);width:var(--fy-thumb);height:var(--fy-thumb-height);border-radius:11px;corner-shape:superellipse(1.15);background:white;box-shadow:0 1px 2px #0002;transition:transform var(--fy-switch)}
 .fy .fy-switch:checked:after{transform:translateX(calc(var(--fy-track) - var(--fy-thumb) - 2 * var(--fy-inset)))}
 .fy .fy-switch:focus-visible{outline-offset:2px}
@@ -122,7 +148,7 @@
 .fy .fy-row:has(.fy-switch:not(:disabled)){cursor:pointer}
 .fy .fy-row:has(.fy-switch:disabled){opacity:.55}
 .fy .fy-switch{box-shadow:inset 0 1px 2px #10121b15}
-.fy .fy-switch:after{box-shadow:0 1px 3px #10171f27;transition:transform .28s cubic-bezier(.22,.8,.27,1.15)}
+.fy .fy-switch:after{box-shadow:0 1px 3px #10171f27;transition:transform var(--fy-switch) cubic-bezier(.22,.8,.27,1.15)}
 .fy .fy-btn{border:1px solid #ffffff94;background:linear-gradient(165deg,#ffffffdb,#ffffff73);box-shadow:0 0 0 .6px #13192725,0 2px 5px #15172408,inset 0 1px white}
 .fy .fy-primary{background:linear-gradient(#ffffff0c,transparent),var(--fy-accent);border-color:transparent;color:white;box-shadow:0 2px 5px #0c172521,inset 0 1px #ffffff1f}
 .fy .fy-btn:disabled{color:#888b94;background:#f5f6f8;opacity:.75;box-shadow:0 0 0 .6px #18233720}
@@ -140,7 +166,7 @@
 .fy .fy-dialog .fy-title{margin-inline:9px;font-size:1.06em}
 .fy .fy-actions .fy-btn{border:0;background:#25283419}
 .fy .fy-find{display:flex;align-items:center;gap:9px;padding:0 14px;border:1px solid #1b22300f;border-radius:40px;min-height:42px;background:#f5f6f8}
-.fy .fy-find:focus-within{box-shadow:0 0 0 2px #34363930}
+.fy .fy-find:focus-within{box-shadow:0 0 0 2px #0098ff35}
 .fy .fy-find input{width:100%;background:none;outline:0;border:0;min-width:0}
 .fy .fy-tabs{display:flex;padding:4px;gap:3px;border-radius:99px;background:#1b263612}
 .fy .fy-tabs button{flex:1;padding:7px 12px;border-radius:99px;color:#626875}
@@ -186,3 +212,16 @@
 @media(max-width:420px){.fy .fy-device{padding-inline:12px}.fy .fy-field input::placeholder{font-size:12px}.fy .fy-field,.fy .fy-choice{padding-inline:13px}}
 
 .fy .fy-device .fy-menu{backdrop-filter:blur(17px) saturate(155%);-webkit-backdrop-filter:blur(17px) saturate(155%)}
+
+.fy {
+  --fy-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-family:var(--fy-family);
+}
+.fy .fy-title {font-size:var(--fy-nav-font);line-height:1.3}
+.fy .fy-note {font-size:var(--fy-note-font);line-height:1.5}
+.fy .fy-chat {font-size:var(--fy-chat-font);line-height:1.65;overflow-wrap:anywhere}
+.fy .fy-numeric {font-variant-numeric:tabular-nums}
+.fy :is(input,textarea) {font-size:var(--fy-input-font)}
+@media(prefers-reduced-motion:reduce){
+  .fy {--fy-press:0ms;--fy-switch:0ms;--fy-sheet-duration:0ms;--fy-expand:0ms}
+}

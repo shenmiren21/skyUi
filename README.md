@@ -1,10 +1,10 @@
-# Ferry UI 2.6.3 · 三端共用设计参考
+# Ferry UI 2.7.0 · 三端共用设计参考
 
 从 Ferry-AddDevice-v2.html 提取。手机端采用添加设备面板的尺寸，网页和桌面是扩展方案。应用端指 Windows、macOS 等桌面窗口。交付范围是视觉规范、可用的 Web 样式、交互示例和原生端常量。
 
 ## 从这里开始
 
-1. 双击 index.html。首页为组件工作台，侧栏可选择 49 组组件，顶部可切换三端预览。切换平台，在组件工作台查看或复制 HTML，在变量页复制色值，在图标页复制 SVG。若浏览器限制剪贴板，会显示可手动复制的文本。
+1. 双击 index.html。首页为组件工作台，侧栏可选择 53 组组件，顶部可切换三端预览。切换平台，在组件工作台查看或复制 HTML，在变量页复制色值，在图标页复制 SVG。若浏览器限制剪贴板，会显示可手动复制的文本。
 2. 打开 examples/preferences.html。这个阅读偏好页只依赖 ferry.css，展示如何在新业务里复用控件。可直接复制这两个文件，保留相对路径。
 3. 给 Coding Agent 使用时，把整个目录放入项目，让它先读 AGENTS.md 和 DESIGN.md。原生项目从 native/ 取值。
 4. 需要改变主题时，先在项目容器覆盖变量。需要修改全局基准时，修改 tokens.json，然后执行 python build.py。脚本使用 Python 3.9+ 标准库，重建 ferry.css、原生常量和参考页。调整组件实现请编辑 components.css。重新打开页面查看结果。
@@ -96,3 +96,14 @@ Token 数使用原值。parts 为当前窗口的互斥分类，剩余空间自�
 引入 model-form.js 后使用 `<fy-model-form></fy-model-form>`。variant 为 0、本地空表单，1、多选示例，2、自定义接口。切换预设会清空名称、地址输入、密钥和模型选择，并填入预设地址。
 
 监听组件上的 fy-model-action 事件。detail.action 为 fetch、test、use、save 或 cancel。detail.config 和元素的 value 提供不含 API Key 的配置，取消时 config 为 null。预览不访问网络、不持久化。接入业务时同步调用 event.preventDefault() 接管操作，按需通过组件 apiKey 属性读取输入。调用 setModels(字符串数组) 更新候选项，setStatus(消息, 是否错误) 显示操作结果。请勿在演示中输入真实密钥。
+
+## 悬浮与加载
+
+引入 ferry.css、floating.js，在带有 class="fy" 和 data-fy="mobile"、"web" 或 "desktop" 的容器内使用。
+
+- fy-composer 接受 placeholder 与初始 value。监听冒泡的 fy-action 事件，detail.action 为 send、mic 或 add。发送文本在 detail.text 中，调用 preventDefault() 可保留草稿。
+- fy-floating-nav 的内容是标题，voice 属性显示语音按钮。fy-action 事件提供 back、wave、more。
+- fy-sheet 使用 heading 设置标题，slot="trigger" 指定触发按钮，内容按钮使用 data-dismiss 关闭。支持 show()、close() 和 Escape。
+- fy-skeleton 默认展示列表占位，添加 grid 属性切换到图片网格。
+
+预览不会发送网络请求、录音或读取相册。实际业务由宿主应用绑定。

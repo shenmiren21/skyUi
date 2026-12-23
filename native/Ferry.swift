@@ -1,12 +1,12 @@
 import SwiftUI
 enum Ferry {
-    static let canvas = Color(red: 242.0/255, green: 242.0/255, blue: 247.0/255)
+    static let canvas = Color(red: 245.0/255, green: 245.0/255, blue: 247.0/255)
     static let surface = Color(red: 255.0/255, green: 255.0/255, blue: 255.0/255)
-    static let ink = Color(red: 32.0/255, green: 33.0/255, blue: 36.0/255)
+    static let ink = Color(red: 23.0/255, green: 23.0/255, blue: 23.0/255)
     static let label = Color(red: 17.0/255, green: 17.0/255, blue: 21.0/255)
-    static let muted = Color(red: 100.0/255, green: 100.0/255, blue: 105.0/255)
-    static let line = Color(red: 230.0/255, green: 230.0/255, blue: 232.0/255)
-    static let accent = Color(red: 52.0/255, green: 54.0/255, blue: 57.0/255)
+    static let muted = Color(red: 102.0/255, green: 102.0/255, blue: 107.0/255)
+    static let line = Color(red: 232.0/255, green: 232.0/255, blue: 234.0/255)
+    static let accent = Color(red: 0.0/255, green: 110.0/255, blue: 218.0/255)
     static let disabled = Color(red: 162.0/255, green: 162.0/255, blue: 168.0/255)
     static let danger = Color(red: 179.0/255, green: 34.0/255, blue: 40.0/255)
     static let off = Color(red: 196.0/255, green: 197.0/255, blue: 199.0/255)
@@ -15,6 +15,10 @@ enum Ferry {
     static let orange = Color(red: 240.0/255, green: 125.0/255, blue: 26.0/255)
     static let teal = Color(red: 26.0/255, green: 166.0/255, blue: 160.0/255)
     static let indigo = Color(red: 98.0/255, green: 87.0/255, blue: 231.0/255)
+    static let bubble = Color(red: 0.0/255, green: 152.0/255, blue: 255.0/255)
+    static let switchOn = Color(red: 52.0/255, green: 199.0/255, blue: 89.0/255)
+    static let link = Color(red: 9.0/255, green: 104.0/255, blue: 199.0/255)
+    static let selection = Color(red: 230.0/255, green: 243.0/255, blue: 255.0/255)
     static let sheet: CGFloat = 37
     static let menu: CGFloat = 30
     static let dialog: CGFloat = 32
@@ -34,9 +38,16 @@ enum Ferry {
     static let row: CGFloat = 47
     static let detail: CGFloat = 60
     static let radius: CGFloat = 24
-    static let font: CGFloat = 15
+    static let font: CGFloat = 16
     static let button: CGFloat = 40
-    static let pressMs = 150
-    static let switchMs = 230
-    static let sheetMs = 460
+    static let navFont: CGFloat = 17
+    static let chatFont: CGFloat = 17
+    static let inputFont: CGFloat = 16
+    static let noteFont: CGFloat = 13
+    static let compactFont: CGFloat = 15
+    static let pressMs = 100
+    static let switchMs = 220
+    static let sheetMs = 380
+    static let expandMs = 220
+    static let pulseMs = 1400
 }
