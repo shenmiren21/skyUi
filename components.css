@@ -134,3 +134,41 @@
 @media(prefers-reduced-motion:reduce){
   .fy {--fy-press:0ms;--fy-switch:0ms;--fy-sheet-duration:0ms;--fy-expand:0ms}
 }
+
+/* Welcome, conversation and media patterns */
+.fy .fy-greeting {text-align:center;font-size:calc(var(--fy-nav-font) + 2px);line-height:1.55;font-weight:500}
+.fy .fy-greeting span {display:block;color:#606060;font-weight:400}
+.fy .fy-suggest,.fy .fy-notice {display:grid;gap:16px;padding:19px;background:white;border:1px solid #e6e6e6;border-radius:24px;box-shadow:0 5px 20px #00000008;overflow-wrap:anywhere;text-align:left}
+.fy .fy-suggest strong {display:flex;align-items:center;gap:14px;font-size:var(--fy-nav-font);line-height:1.45;font-weight:600}
+.fy .fy-suggest i {font:normal 34px/1.2 system-ui}
+.fy :is(.fy-suggest,.fy-notice) p {color:#606060;font-size:var(--fy-compact-font);line-height:1.52;margin:0}
+.fy .fy-notice {gap:6px;border:0;box-shadow:0 8px 40px #0000000e;padding:16px}
+.fy .fy-notice footer {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.fy button.fy-outline {border:1px solid #dadada;border-radius:99px;background:white;min-height:44px;font-weight:550;padding:6px 12px}
+.fy button.fy-tint {background:#e8f2ff;color:#1768d6;border-color:transparent}
+.fy .fy-bubble {margin:0 0 0 auto;background:#eaf7ff;color:#195f8d;border-radius:23px;width:fit-content;max-width:82%;padding:10px 16px;overflow-wrap:anywhere;font-size:var(--fy-chat-font)}
+.fy .fy-progress {color:var(--fy-muted);font-size:var(--fy-chat-font)}
+.fy .fy-progress summary {cursor:pointer;list-style:none;width:fit-content;padding:10px 0}
+.fy .fy-progress summary::-webkit-details-marker{display:none}
+.fy .fy-progress summary:after {content:"";display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 0 2px 9px}
+.fy .fy-progress[open] summary:after {transform:rotate(135deg)}
+.fy .fy-progress div {border-left:2px solid var(--fy-line);padding-left:14px;font-size:var(--fy-compact-font)}
+.fy fy-controls {display:block;min-width:0}
+.fy fy-controls button {transition:background .15s,transform .15s}
+.fy fy-controls button:active {transform:scale(.96)}
+.fy fy-controls button:hover {background-color:#80808015}
+.fy fy-controls svg {width:21px;height:21px;flex:none;vertical-align:middle}
+.fy .fy-dock,.fy .fy-reactions,.fy .fy-overlay {display:flex;align-items:center;justify-content:space-between}
+.fy .fy-dock {max-width:240px;margin:auto}
+.fy .fy-reactions {max-width:254px;color:#616161}
+.fy :is(.fy-dock,.fy-reactions,.fy-overlay) button {display:grid;place-items:center;width:44px;height:44px;border-radius:99px;padding:0}
+.fy .fy-dock button {width:64px;color:#777}
+.fy .fy-dock button[aria-pressed=true] {color:#171717;background:#eaeaea}
+.fy .fy-overlay button,.fy .fy-tools i {background:#ffffffac;backdrop-filter:blur(16px);border:1px solid #0002;box-shadow:0 4px 12px #00000008,inset 0 1px #fff6}
+.fy .fy-media {border-radius:20px;overflow:hidden;background:linear-gradient(#222,transparent 34%,transparent 63%,#303030),var(--fy-media,white);display:flex;flex-direction:column;justify-content:space-between;min-height:350px;padding:14px 12px 22px;color:white}
+.fy .fy-media .fy-overlay button,.fy .fy-tools i {background:#24242442;color:white}
+.fy .fy-tools {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.fy .fy-tools button {padding:0;font-size:12px;color:white;display:grid;justify-items:center;gap:6px;border-radius:16px}
+.fy .fy-tools i {width:50px;height:50px;display:grid;place-items:center;border-radius:50%}
+.fy .fy-tools [aria-pressed=true] i {background:#fff;color:#171717}
+.fy .fy-reactions [aria-pressed=true] {color:var(--fy-accent);background:var(--fy-selection)}
