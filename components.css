@@ -158,12 +158,9 @@
 .fy fy-controls button:active {transform:scale(.96)}
 .fy fy-controls button:hover {background-color:#80808015}
 .fy fy-controls svg {width:21px;height:21px;flex:none;vertical-align:middle}
-.fy .fy-dock,.fy .fy-reactions,.fy .fy-overlay {display:flex;align-items:center;justify-content:space-between}
-.fy .fy-dock {max-width:240px;margin:auto}
+.fy .fy-reactions,.fy .fy-overlay {display:flex;align-items:center;justify-content:space-between}
 .fy .fy-reactions {max-width:254px;color:#616161}
-.fy :is(.fy-dock,.fy-reactions,.fy-overlay) button {display:grid;place-items:center;width:44px;height:44px;border-radius:99px;padding:0}
-.fy .fy-dock button {width:64px;color:#777}
-.fy .fy-dock button[aria-pressed=true] {color:#171717;background:#eaeaea}
+.fy :is(.fy-reactions,.fy-overlay) button {display:grid;place-items:center;width:44px;height:44px;border-radius:99px;padding:0}
 .fy .fy-overlay button,.fy .fy-tools i {background:#ffffffac;backdrop-filter:blur(16px);border:1px solid #0002;box-shadow:0 4px 12px #00000008,inset 0 1px #fff6}
 .fy .fy-media {border-radius:20px;overflow:hidden;background:linear-gradient(#222,transparent 34%,transparent 63%,#303030),var(--fy-media,white);display:flex;flex-direction:column;justify-content:space-between;min-height:350px;padding:14px 12px 22px;color:white}
 .fy .fy-media .fy-overlay button,.fy .fy-tools i {background:#24242442;color:white}
