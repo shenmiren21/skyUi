@@ -1,4 +1,4 @@
-// Ferry UI · data-driven workflow controls
+// SkyUI · data-driven workflow controls
 (()=>{
 const css=`
 :host{display:block;container-type:inline-size;font:400 var(--fy-compact-font,13px)/1.55 var(--fy-family,system-ui,sans-serif);color:var(--fy-ink,#23262b);--muted:#69727f;--edge:#e9ebef;--wash:#f4f5f7;--dark:var(--fy-accent,#006eda);font-variant-numeric:tabular-nums}

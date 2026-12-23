@@ -1,4 +1,4 @@
-// Ferry UI · framework-free floating controls
+// SkyUI · framework-free floating controls
 (() => {
 const paths = {
   add:'M12 5v14M5 12h14', back:'M15 5l-7 7 7 7', close:'M6 6l12 12M6 18L18 6',

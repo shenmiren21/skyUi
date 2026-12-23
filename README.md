@@ -1,6 +1,6 @@
-# Ferry UI 2.8.0 · 三端共用设计参考
+# SkyUI 2.8.0 · 三端共用设计参考
 
-从 Ferry-AddDevice-v2.html 提取。手机端采用添加设备面板的尺寸，网页和桌面是扩展方案。应用端指 Windows、macOS 等桌面窗口。交付范围是视觉规范、可用的 Web 样式、交互示例和原生端常量。
+手机端采用添加设备面板的尺寸，网页和桌面是扩展方案。应用端指 Windows、macOS 等桌面窗口。交付范围是视觉规范、可用的 Web 样式、交互示例和原生端常量。
 
 ## 从这里开始
 
@@ -52,7 +52,7 @@
 <ferry-agents view="list"></ferry-agents>
 ```
 
-view 支持 list、all、detail、off、picker 和 usage。设置 favorites 属性可从收藏开始。监听 agent-change 事件可获取 detail.name、detail.modelLabel、detail.on、detail.level 和 detail.flags。模型切换、收藏和开关仅影响当前组件。刷新和切换工作台示例会重建实例。额度、速度、服务商和模型名称均为界面演示数据。图标采用 Ferry 分类图标，未接入真实服务或系统代理。
+view 支持 list、all、detail、off、picker 和 usage。设置 favorites 属性可从收藏开始。监听 agent-change 事件可获取 detail.name、detail.modelLabel、detail.on、detail.level 和 detail.flags。模型切换、收藏和开关仅影响当前组件。刷新和切换工作台示例会重建实例。额度、速度、服务商和模型名称均为界面演示数据。图标采用 SkyUI 分类图标，未接入真实服务或系统代理。
 
 修改 agent-panel.js 后运行 python build.py 生成总预览页。agent-gallery.html 是本版本的独立快照。
 

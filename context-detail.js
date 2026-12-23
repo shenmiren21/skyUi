@@ -1,4 +1,4 @@
-// Ferry UI · context accounting detail
+// SkyUI · context accounting detail
 (()=>{
 const tag='fy-context-detail'
 if(customElements.get(tag))return
